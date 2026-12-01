@@ -72,12 +72,11 @@ def carregar_bases_web(pasta_dados: str):
 
 # Em Streamlit, cada interação executa o script novamente do início ao fim.
 # ``session_state`` preserva as escolhas do usuário durante a sessão do navegador.
-st.session_state.setdefault("pagina", "Overview")
 st.session_state.setdefault("ano", "2025")
 st.session_state.setdefault("mes", "Total")
 st.session_state.setdefault("filial", "Todas")
 st.session_state.setdefault("departamento", "Todos")
-st.session_state.setdefault("tema", "Azul executivo")
+st.session_state.setdefault("tema", "Verde RH")
 
 # A versão de portfólio trabalha com um ano por vez. Se uma URL antiga ainda
 # possuir ``?ano=All``, normalizamos o estado antes de criar o controle.
@@ -303,10 +302,67 @@ def css_aplicacao(paleta: dict[str, str]) -> str:
     """
 
 
+# O tema base do Streamlit é escuro. No Claro corporativo, os componentes
+# nativos também precisam de superfícies claras e texto escuro.
+CSS_TEMA_CLARO = """
+<style>
+  [data-testid="stApp"],
+  [data-testid="stHeader"] {
+    background: #F5F7FA;
+    color: #172033;
+  }
+  [data-testid="stHeader"] :is(button, a) {
+    color: #172033;
+  }
+  .st-key-dashboard_body [data-testid="stCaptionContainer"] {
+    color: #52637A;
+  }
+  .st-key-barra_filtros .stSelectbox div:has(> input[role="combobox"]) {
+    background-color: #FFFFFF;
+    border-color: #B0BED0;
+    color: #172033;
+  }
+  .st-key-barra_filtros .stSelectbox :is(input[role="combobox"], button) {
+    color: #172033;
+  }
+  .st-key-barra_filtros .stSelectbox div:has(> input[role="combobox"]):focus-within {
+    border-color: #98640F;
+  }
+  /* O Streamlit monta a lista de opções fora do contêiner do filtro. */
+  [data-testid="stSelectboxVirtualDropdown"],
+  [data-testid="stSelectboxVirtualDropdown"] [role="option"] {
+    background-color: #FFFFFF;
+    color: #172033;
+  }
+  [data-testid="stSelectboxVirtualDropdown"] [role="option"]:is([data-hovered], [data-focused], [aria-selected="true"]) [data-item-hl] {
+    background-color: #FDF0CD;
+  }
+  :is(.st-key-ano, .st-key-tema, .st-key-pagina) button {
+    background: #FFF6DC !important;
+    border-color: #D6BE80 !important;
+    color: #172033 !important;
+  }
+  .st-key-pagina button {
+    border-radius: 8px !important;
+  }
+  :is(.st-key-ano, .st-key-tema, .st-key-pagina) button:hover {
+    background: #FBE8AE !important;
+  }
+  :is(.st-key-ano, .st-key-tema, .st-key-pagina) button:is([aria-checked="true"], [data-selected="true"]) {
+    background: #D4A72C !important;
+    border-color: #98640F !important;
+    color: #172033 !important;
+  }
+</style>
+"""
+
 # A paleta da execução atual é lida antes de desenhar a central. Quando o tema
 # muda, o Streamlit executa novamente e aplica o novo conjunto de cores.
-paleta_atual = PALETAS[st.session_state["tema"]]
-st.html(css_aplicacao(paleta_atual))
+nome_tema = st.session_state["tema"]
+estilos = css_aplicacao(PALETAS[nome_tema])
+if nome_tema == "Claro corporativo":
+    estilos += CSS_TEMA_CLARO
+st.html(estilos)
 
 
 # ---------------------------------------------------------------------------
@@ -352,6 +408,7 @@ with st.container(key="fixed_menu"):
     pagina_selecionada = st.segmented_control(
         "Página do dashboard",
         options=PAGINAS,
+        default="Rotatividade",
         required=True,
         key="pagina",
         bind="query-params",

@@ -141,6 +141,8 @@ def test_interface_streamlit_inicia_sem_excecoes():
     assert not app.exception
     assert len(app.segmented_control) >= 3
     assert len(app.selectbox) == 3
+    assert app.segmented_control(key="pagina").value == "Rotatividade"
+    assert app.segmented_control(key="tema").value == "Verde RH"
 
 
 def test_rotulos_mensais_ficam_legiveis_em_tela_compacta():
