@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projeto de portfólio em Python e Streamlit com indicadores de Recursos Humanos e dados fictícios.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="People Analytics 360 | Dashboard de RH">
+  <meta property="og:description" content="Conheça o projeto e explore o dashboard interativo de Recursos Humanos com dados fictícios.">
+  <meta property="og:image" content="https://aloisiojrblack-star.github.io/people-analytics-360/dashboard_overview.png">
+  <meta property="og:image:alt" content="Visão geral do dashboard People Analytics 360">
+  <title>People Analytics 360 | Portfólio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #ffffff;
+      --background: #f3f6f4;
+      --surface: #edf4ef;
+      --text: #192c26;
+      --muted: #425a51;
+      --green: #145847;
+      --border: #cfded4;
+      --gold: #efc766;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; color: var(--text); background: var(--background); line-height: 1.65; }
+    .shell { width: min(68rem, calc(100% - 2rem)); margin-inline: auto; }
+    .hero { padding: clamp(2.5rem, 7vw, 5rem) 0 3rem; color: #fff; background: #0e3027; }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 4.4rem);
+      letter-spacing: -.05em;
+      line-height: 1.05;
+    }
+    .lead { max-width: 42rem; margin-block: 1rem 1.5rem; color: #def0e8; font-size: 1.15rem; }
+    .hero a { color: #fff; }
+    .facts, .actions, .flow { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .facts { list-style: none; padding: 0; margin-block: 0 1.5rem; }
+    .facts li { padding: .2rem .7rem; border: 1px solid #577e71; border-radius: 999px; font-size: .9rem; }
+    .actions a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.8rem;
+      padding: .55rem 1rem;
+      border: 1px solid #a4c5b7;
+      border-radius: .55rem;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .actions .primary { color: #182920; border-color: var(--gold); background: var(--gold); }
+    .actions a:hover { text-decoration: underline; }
+    figure { margin: 2rem 0 0; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid #577e71; border-radius: .85rem; }
+    figcaption { margin-top: .5rem; color: #def0e8; font-size: .9rem; }
+
+    main.shell { padding: clamp(1rem, 4vw, 3rem); background: var(--paper); }
+    h2, h3 { line-height: 1.25; scroll-margin-top: 1rem; }
+    h2 { margin: 2.5rem 0 .8rem; padding-bottom: .45rem; border-bottom: 1px solid var(--border); font-size: 1.6rem; }
+    h3 { margin: 1.65rem 0 .65rem; font-size: 1.15rem; }
+    a { color: var(--green); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid #b07914; outline-offset: 3px; }
+    p, ul, ol { margin-block: .75rem 1rem; }
+    li + li { margin-top: .28rem; }
+    blockquote {
+      margin: 1rem 0;
+      padding: .45rem 1rem;
+      border-left: 4px solid #b98327;
+      background: #fff8e7;
+    }
+    blockquote p { margin-block: .35rem; }
+    .contents, .architecture { padding: 1rem 1.15rem; background: var(--surface); border: 1px solid var(--border); border-radius: .75rem; }
+    .contents { margin-top: 2rem; }
+    .contents h2 { margin-top: 0; }
+    .contents ol { columns: 2; column-gap: 2.3rem; padding-inline-start: 1.5rem; }
+    .contents li { break-inside: avoid; }
+    .flow { padding-inline-start: 1.5rem; }
+    .flow li { margin: 0 1rem 0 0; font-weight: 650; }
+    .architecture p { margin-bottom: .25rem; }
+    pre { overflow: auto; padding: 1rem; background: #eef3f0; border-radius: .55rem; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
+    pre code { overflow-wrap: normal; }
+    .table-scroll { overflow-x: auto; margin-block: 1rem; border: 1px solid var(--border); border-radius: .6rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { padding: .65rem .85rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+    th { background: var(--surface); }
+    tr + tr td, tbody tr:first-child td { border-top: 1px solid var(--border); }
+    footer { padding: 1.2rem 0 2rem; color: var(--muted); }
+    @media (max-width: 42rem) {
+      .contents ol { columns: 1; }
+      th, td { padding: .55rem; }
+      .table-scroll:has(th:nth-child(3)) table { min-width: 31rem; }
+    }
+  </style>
+</head>
+<body id="inicio">
+  <header class="hero">
+    <div class="shell">
+      <h1>People Analytics 360</h1>
+      <p class="lead">Dashboard executivo e responsivo de Recursos Humanos desenvolvido com Python e Streamlit.</p>
+      <ul class="facts" aria-label="Tecnologias e dados do projeto">
+        <li>Python 3.12</li>
+        <li>Streamlit 1.66.0</li>
+        <li>Dados fictícios</li>
+      </ul>
+      <div class="actions">
+        <a class="primary" href="https://people-analytics-360-aloisio.streamlit.app/">Abrir dashboard interativo</a>
+        <a href="https://github.com/aloisiojrblack-star/people-analytics-360">Ver repositório no GitHub</a>
+      </div>
+      <figure>
+        <a href="https://people-analytics-360-aloisio.streamlit.app/" aria-label="Abrir a demonstração do People Analytics 360">
+          <img src="dashboard_overview.png" alt="Visão geral do dashboard People Analytics 360, com filtros, cartões de indicadores e gráficos de RH">
+        </a>
+        <figcaption>Visão geral do painel com dados de demonstração.</figcaption>
+      </figure>
+    </div>
+  </header>
+  <main class="shell">
+<blockquote>
+<p><strong>Projeto de portfólio:</strong> esta demonstração utiliza exclusivamente dados fictícios. Nenhum nome, matrícula, salário, avaliação ou atributo de uma pessoa real é publicado no repositório.</p>
+</blockquote>
+<blockquote>
+<p><strong>Privacidade e uso responsável de IA:</strong> dados empresariais reais não devem ser compartilhados com ferramentas de IA públicas ou não autorizadas. Em um ambiente profissional, o uso de IA deve respeitar as políticas de Segurança da Informação, Privacidade e controle de acesso da organização.</p>
+</blockquote>
+<blockquote>
+<p><strong>Última atualização desta documentação:</strong> 13/11/2026.</p>
+</blockquote>
+<nav class="contents" aria-labelledby="indice">
+<h2 id="indice">Índice</h2>
+<ol>
+<li><a href="#visao-geral">Visão geral</a></li>
+<li><a href="#o-problema-de-negocio">O problema de negócio</a></li>
+<li><a href="#a-solucao">A solução</a></li>
+<li><a href="#storytelling-antes-e-depois">Storytelling: antes e depois</a></li>
+<li><a href="#principais-resultados">Principais resultados</a></li>
+<li><a href="#evolucao-do-projeto">Evolução do projeto</a></li>
+<li><a href="#funcionalidades">Funcionalidades</a></li>
+<li><a href="#indicadores-e-paginas">Indicadores e páginas</a></li>
+<li><a href="#exportacao-e-protecao-dos-dados">Exportação e proteção dos dados</a></li>
+<li><a href="#arquitetura-da-solucao">Arquitetura da solução</a></li>
+<li><a href="#stack-tecnologica">Stack tecnológica</a></li>
+<li><a href="#estrutura-do-repositorio">Estrutura do repositório</a></li>
+<li><a href="#dados-de-demonstracao">Dados de demonstração</a></li>
+<li><a href="#como-executar-localmente">Como executar localmente</a></li>
+<li><a href="#testes-e-qualidade">Testes e qualidade</a></li>
+<li><a href="#publicacao-no-streamlit">Publicação no Streamlit</a></li>
+<li><a href="#decisoes-tecnicas">Decisões técnicas</a></li>
+<li><a href="#limitacoes">Limitações</a></li>
+<li><a href="#melhorias-futuras">Melhorias futuras</a></li>
+<li><a href="#desenvolvimento-e-uso-de-ia">Desenvolvimento e uso de IA</a></li>
+<li><a href="#padrao-reutilizavel">Padrão reutilizável</a></li>
+<li><a href="#autor-e-licenca">Autor e licença</a></li>
+</ol>
+</nav>
+<h2 id="visao-geral">Visão geral</h2>
+<p>O <strong>People Analytics 360</strong> consolida dados fictícios de quadro de pessoal, movimentações, recrutamento e treinamentos em um dashboard executivo de Recursos Humanos.</p>
+<p>A aplicação foi desenvolvida em <strong>Python + Streamlit</strong> e planejada para funcionar em computador, tablet e celular. Ela oferece filtros organizacionais, indicadores, gráficos interativos, quatro temas visuais e exportação segura para Excel.</p>
+<p>O projeto integra meu portfólio profissional e demonstra competências iniciais em:</p>
+<ul>
+<li>análise de dados e indicadores de RH;</li>
+<li>estruturação de aplicações Streamlit;</li>
+<li>organização de regras de negócio em módulos Python;</li>
+<li>visualização interativa com Plotly;</li>
+<li>testes automatizados;</li>
+<li>publicação no GitHub e no Streamlit Community Cloud;</li>
+<li>documentação, privacidade e uso responsável de IA.</li>
+</ul>
+<p><strong>Demonstração pública:</strong> <a href="https://people-analytics-360-aloisio.streamlit.app/">people-analytics-360-aloisio.streamlit.app</a></p>
+<h2 id="o-problema-de-negocio">O problema de negócio</h2>
+<p>Informações de RH costumam ficar distribuídas entre cadastros, históricos mensais, processos seletivos e registros de treinamento. Essa fragmentação dificulta responder com rapidez e consistência a perguntas como:</p>
+<ul>
+<li>Qual é o quadro atual e como ele evoluiu?</li>
+<li>Onde estão concentrados admissões e desligamentos?</li>
+<li>Como estão turnover, absenteísmo e desempenho?</li>
+<li>Quanto foi investido em pessoal e treinamento?</li>
+<li>Como está a composição demográfica da organização?</li>
+</ul>
+<h3 id="pergunta-de-negocio">Pergunta de negócio</h3>
+<blockquote>
+<p>Como transformar diferentes bases de RH em uma visão executiva única, interativa e segura, capaz de apoiar análises sem expor registros individuais?</p>
+</blockquote>
+<h2 id="a-solucao">A solução</h2>
+<p>O projeto reúne cinco bases sintéticas, valida seus contratos, aplica filtros comuns e transforma os registros em indicadores e gráficos organizados em sete páginas temáticas.</p>
+<pre><code class="language-text">Bases fictícias em CSV
+    → validação e tratamento em Python
+    → filtros e cálculos de People Analytics
+    → indicadores e gráficos interativos
+    → dashboard responsivo
+    → relatório Excel com dados agregados
+</code></pre>
+<p>A interface fica em <code>streamlit_app.py</code>. A carga dos dados, as validações, os filtros, os cálculos, os gráficos e a exportação ficam concentrados em <code>src/dashboard_core.py</code>. Essa separação permite testar as regras sem depender do navegador.</p>
+<h2 id="storytelling-antes-e-depois">Storytelling: antes e depois</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="storytelling-antes-e-depois">
+<table>
+<thead>
+<tr>
+<th scope="col">Processo</th>
+<th scope="col">Antes da solução</th>
+<th scope="col">Com o dashboard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consolidação</td>
+<td>Bases analisadas separadamente</td>
+<td>Fontes reunidas por filtros e períodos comuns</td>
+</tr>
+<tr>
+<td>Indicadores</td>
+<td>Cálculos refeitos manualmente</td>
+<td>KPIs calculados de forma padronizada</td>
+</tr>
+<tr>
+<td>Navegação</td>
+<td>Consultas em arquivos diferentes</td>
+<td>Sete visões temáticas em uma aplicação</td>
+</tr>
+<tr>
+<td>Comparação</td>
+<td>Recortes difíceis de reproduzir</td>
+<td>Filtros por ano, mês, filial e departamento</td>
+</tr>
+<tr>
+<td>Apresentação</td>
+<td>Gráficos preparados individualmente</td>
+<td>Painel executivo com quatro temas visuais</td>
+</tr>
+<tr>
+<td>Mobilidade</td>
+<td>Visualização concentrada no computador</td>
+<td>Layout adaptado para computador, tablet e celular</td>
+</tr>
+<tr>
+<td>Exportação</td>
+<td>Risco de levar registros individuais</td>
+<td>Excel construído somente com tabelas agregadas</td>
+</tr>
+<tr>
+<td>Qualidade</td>
+<td>Conferência predominantemente manual</td>
+<td>Seis testes automatizados de dados e interface</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="principais-resultados">Principais resultados</h2>
+<ul>
+<li>sete páginas analíticas em uma única navegação;</li>
+<li>quatro temas visuais selecionáveis;</li>
+<li>filtros compartilhados por período e estrutura organizacional;</li>
+<li>gráficos responsivos e preparados para interação por toque;</li>
+<li>cartões de indicadores centralizados em telas menores;</li>
+<li>rótulos de séries extensas tratados para evitar sobreposição no celular;</li>
+<li>exportação Excel com apenas totais, contagens e médias agregadas;</li>
+<li>abas técnicas <code>Resumo</code> e <code>Qualidade</code> ocultas no arquivo exportado;</li>
+<li>aviso de dados fictícios inserido nas planilhas visíveis;</li>
+<li><strong>6 testes automatizados aprovados</strong>.</li>
+</ul>
+<blockquote>
+<p>Os números apresentados pertencem à base demonstrativa. Eles não representam uma empresa, seus colaboradores ou resultados reais.</p>
+</blockquote>
+<h2 id="evolucao-do-projeto">Evolução do projeto</h2>
+<h3 id="preparacao-para-publicacao">Preparação para publicação</h3>
+<ul>
+<li>criação de uma estrutura pública limpa para portfólio;</li>
+<li>proteção de ambientes, notebooks, documentos e segredos pelo <code>.gitignore</code>;</li>
+<li>inclusão somente das cinco bases fictícias necessárias;</li>
+<li>publicação do código no GitHub e do aplicativo no Streamlit Community Cloud.</li>
+</ul>
+<h3 id="identidade-e-documentacao">Identidade e documentação</h3>
+<ul>
+<li>atualização da marca para <strong>People Analytics 360</strong> no navegador e no dashboard;</li>
+<li>README direcionado a recrutadores, empresas e pessoas interessadas no projeto;</li>
+<li>registro transparente da experiência anterior com Excel e do uso de IA como apoio;</li>
+<li>declaração explícita de privacidade e segurança.</li>
+</ul>
+<h3 id="exportacao-e-responsividade">Exportação e responsividade</h3>
+<ul>
+<li>substituição da exportação de registros por tabelas previamente agregadas;</li>
+<li>ocultação das abas técnicas do Excel;</li>
+<li>inclusão do aviso “Dados integralmente fictícios para demonstração.”;</li>
+<li>reorganização dos controles em telas estreitas;</li>
+<li>alinhamento do seletor de ano, da navegação e do botão de relatório;</li>
+<li>centralização dos cartões de indicadores no celular;</li>
+<li>correção dos rótulos sobrepostos em gráficos com muitas categorias.</li>
+</ul>
+<h2 id="funcionalidades">Funcionalidades</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="funcionalidades">
+<table>
+<thead>
+<tr>
+<th scope="col">Recurso</th>
+<th scope="col">Entrega</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filtros</td>
+<td>Ano, mês, filial e departamento</td>
+</tr>
+<tr>
+<td>Navegação</td>
+<td>Sete páginas analíticas com controle segmentado</td>
+</tr>
+<tr>
+<td>Temas</td>
+<td>Quatro combinações visuais selecionáveis</td>
+</tr>
+<tr>
+<td>Indicadores</td>
+<td>Cartões com valores, contexto e observações</td>
+</tr>
+<tr>
+<td>Gráficos</td>
+<td>Visualizações Plotly interativas e responsivas</td>
+</tr>
+<tr>
+<td>Estados vazios</td>
+<td>Mensagem explícita quando o filtro não encontra dados</td>
+</tr>
+<tr>
+<td>Excel</td>
+<td>Relatório agregado conforme os filtros aplicados</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Dados fictícios, arquivos locais protegidos e exportação sem registros individuais</td>
+</tr>
+<tr>
+<td>Qualidade</td>
+<td>Testes de contratos, páginas, exportação, interface e rótulos</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="indicadores-e-paginas">Indicadores e páginas</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="indicadores-e-paginas">
+<table>
+<thead>
+<tr>
+<th scope="col">Página</th>
+<th scope="col">Conteúdo principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overview</td>
+<td>Quadro, admissões, desligamentos, turnover e evolução mensal</td>
+</tr>
+<tr>
+<td>Recrutamento</td>
+<td>Vagas, inscrições, prazo de fechamento e canais</td>
+</tr>
+<tr>
+<td>Treinamentos</td>
+<td>Participantes, horas, investimento e avaliação</td>
+</tr>
+<tr>
+<td>Rotatividade</td>
+<td>Entradas, saídas, motivos e recortes organizacionais</td>
+</tr>
+<tr>
+<td>Desempenho</td>
+<td>Avaliações, satisfação e distribuição de resultados</td>
+</tr>
+<tr>
+<td>Financeiro</td>
+<td>Salários, benefícios, rescisões e custo total de pessoal</td>
+</tr>
+<tr>
+<td>Mapeamento</td>
+<td>Gênero, faixa etária, formação e demais dimensões agregadas</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="exportacao-e-protecao-dos-dados">Exportação e proteção dos dados</h2>
+<p>O arquivo Excel não é uma cópia das bases originais. As tabelas são construídas com <code>groupby</code> e <code>agg</code> antes da geração do relatório.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="exportacao-e-protecao-dos-dados">
+<table>
+<thead>
+<tr>
+<th scope="col">Aba visível</th>
+<th scope="col">Conteúdo agregado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Indicadores_Mensais</code></td>
+<td>Quadro, salários, benefícios e desempenho por competência</td>
+</tr>
+<tr>
+<td><code>Por_Departamento</code></td>
+<td>Totais e médias por departamento</td>
+</tr>
+<tr>
+<td><code>Movimentacoes</code></td>
+<td>Admissões e desligamentos consolidados</td>
+</tr>
+<tr>
+<td><code>Treinamentos</code></td>
+<td>Quantidade, horas e investimento consolidados</td>
+</tr>
+<tr>
+<td><code>Recrutamento</code></td>
+<td>Vagas, inscrições e prazos consolidados</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Proteções aplicadas:</p>
+<ul>
+<li>não exportar nomes, matrículas, salários individuais ou datas de nascimento;</li>
+<li>não exportar informações demográficas individuais;</li>
+<li>ocultar as abas técnicas <code>Resumo</code> e <code>Qualidade</code>;</li>
+<li>inserir o aviso <strong>“Dados integralmente fictícios para demonstração.”</strong> nas abas visíveis;</li>
+<li>validar por teste automatizado a ausência de campos individuais.</li>
+</ul>
+<h2 id="arquitetura-da-solucao">Arquitetura da solução</h2>
+<div class="architecture">
+  <ol class="flow" aria-label="Fluxo principal dos dados">
+    <li>Cinco CSVs fictícios</li>
+    <li>Núcleo Python e validação</li>
+    <li>Indicadores e gráficos</li>
+    <li>Dashboard Streamlit</li>
+  </ol>
+  <p>O painel é acessível em computador, tablet e celular. O núcleo Python também gera o Excel agregado. Pytest e AppTest verificam o núcleo e a interface.</p>
+</div>
+<h3 id="camadas">Camadas</h3>
+<ol>
+<li><strong>Dados:</strong> cinco arquivos CSV sintéticos e um dicionário de dados.</li>
+<li><strong>Núcleo analítico:</strong> validações, filtros, indicadores, gráficos e exportação em <code>src/</code>.</li>
+<li><strong>Interface:</strong> layout, navegação, filtros, temas e apresentação em <code>streamlit_app.py</code>.</li>
+<li><strong>Qualidade:</strong> testes do núcleo e da interface em <code>tests/</code>.</li>
+<li><strong>Publicação:</strong> GitHub como fonte versionada e Streamlit Community Cloud como ambiente executável.</li>
+</ol>
+<h2 id="stack-tecnologica">Stack tecnológica</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="stack-tecnologica">
+<table>
+<thead>
+<tr>
+<th scope="col">Camada</th>
+<th scope="col">Tecnologia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linguagem</td>
+<td>Python 3.12</td>
+</tr>
+<tr>
+<td>Interface web</td>
+<td>Streamlit 1.66.0</td>
+</tr>
+<tr>
+<td>Dados e transformações</td>
+<td>pandas e NumPy</td>
+</tr>
+<tr>
+<td>Gráficos</td>
+<td>Plotly</td>
+</tr>
+<tr>
+<td>Excel</td>
+<td>OpenPyXL</td>
+</tr>
+<tr>
+<td>Testes</td>
+<td>pytest e <code>streamlit.testing.v1.AppTest</code></td>
+</tr>
+<tr>
+<td>Versionamento</td>
+<td>Git, GitHub e GitHub Desktop</td>
+</tr>
+<tr>
+<td>Publicação</td>
+<td>Streamlit Community Cloud</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="estrutura-do-repositorio">Estrutura do repositório</h2>
+<pre><code class="language-text">people-analytics-360/
+├── .streamlit/
+│   └── config.toml
+├── assets/
+│   └── dashboard_overview.png
+├── dados/
+│   ├── base_rh_colaboradores.csv
+│   ├── base_rh_mensal_2024_2026.csv
+│   ├── base_rh_recrutamento_2024_2026.csv
+│   ├── base_rh_treinamentos_2024_2026.csv
+│   └── dicionario_dados.csv
+├── src/
+│   ├── __init__.py
+│   └── dashboard_core.py
+├── tests/
+│   └── test_dashboard.py
+├── .gitignore
+├── LICENSE
+├── README.md
+├── README_PADRAO_PROJETOS_PYTHON_STREAMLIT.md
+├── requirements-dev.txt
+├── requirements.txt
+└── streamlit_app.py
+</code></pre>
+<h2 id="dados-de-demonstracao">Dados de demonstração</h2>
+<p>As bases necessárias ficam em <code>dados/</code>. Os identificadores seguem padrões artificiais, como <code>Colaborador 0001</code> e <code>RH-00001</code>.</p>
+<p>O conjunto cobre 2024 e 2025 completos e o período de janeiro a setembro de 2026. O <code>.gitignore</code> bloqueia qualquer nova base colocada acidentalmente na pasta e libera somente os cinco arquivos fictícios conhecidos.</p>
+<p>Em um projeto empresarial, dados reais devem permanecer em ambientes autorizados, os acessos devem seguir o princípio do menor privilégio e a anonimização precisa ser aprovada pela organização.</p>
+<h2 id="como-executar-localmente">Como executar localmente</h2>
+<h3 id="pre-requisitos">Pré-requisitos</h3>
+<ul>
+<li>Python 3.12;</li>
+<li>Git, caso o projeto seja clonado;</li>
+<li>navegador atualizado.</li>
+</ul>
+<h3 id="clone-o-repositorio">1. Clone o repositório</h3>
+<pre><code class="language-powershell">git clone https://github.com/aloisiojrblack-star/people-analytics-360.git
+cd people-analytics-360
+</code></pre>
+<h3 id="crie-o-ambiente-virtual">2. Crie o ambiente virtual</h3>
+<pre><code class="language-powershell">py -3.12 -m venv .venv
+</code></pre>
+<h3 id="instale-as-dependencias">3. Instale as dependências</h3>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+</code></pre>
+<p>Para executar também os testes:</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+</code></pre>
+<h3 id="abra-o-aplicativo">4. Abra o aplicativo</h3>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
+</code></pre>
+<p>A aplicação ficará disponível em <code>http://localhost:8501</code>.</p>
+<h2 id="testes-e-qualidade">Testes e qualidade</h2>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider
+</code></pre>
+<p>Situação validada em 13/11/2026:</p>
+<pre><code class="language-text">6 passed
+</code></pre>
+<p>Os testes protegem os contratos das bases, os identificadores fictícios, as sete páginas, a exportação agregada, a inicialização da interface e os rótulos mensais usados no celular.</p>
+<h2 id="publicacao-no-streamlit">Publicação no Streamlit</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="publicacao-no-streamlit">
+<table>
+<thead>
+<tr>
+<th scope="col">Campo</th>
+<th scope="col">Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repositório</td>
+<td><code>aloisiojrblack-star/people-analytics-360</code></td>
+</tr>
+<tr>
+<td>Branch</td>
+<td><code>main</code></td>
+</tr>
+<tr>
+<td>Arquivo principal</td>
+<td><code>streamlit_app.py</code></td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>3.12</code></td>
+</tr>
+<tr>
+<td>Segredos</td>
+<td>Nenhum; somente CSVs fictícios versionados</td>
+</tr>
+<tr>
+<td>URL</td>
+<td><a href="https://people-analytics-360-aloisio.streamlit.app/">people-analytics-360-aloisio.streamlit.app</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre><code class="language-text">Alteração local → testes → commit → Push origin
+    → GitHub main → redeploy automático do Streamlit
+</code></pre>
+<p>Após cada publicação, devem ser conferidos os filtros, a navegação, os gráficos e o download em computador e celular.</p>
+<h2 id="decisoes-tecnicas">Decisões técnicas</h2>
+<ul>
+<li><strong>Interface separada das regras:</strong> facilita testes, manutenção e reutilização.</li>
+<li><strong>Dados fictícios versionados:</strong> tornam a demonstração reproduzível sem expor uma organização real.</li>
+<li><strong>Exportação na origem já agregada:</strong> evita depender apenas de ocultação visual de campos.</li>
+<li><strong>Recursos nativos combinados com CSS pontual:</strong> o Streamlit organiza a estrutura; regras específicas corrigem alinhamento e responsividade.</li>
+<li><strong>Media queries para telas menores:</strong> o computador preserva o layout amplo e o celular recebe controles reorganizados.</li>
+<li><strong>Testes de interface com AppTest:</strong> a aplicação é inicializada sem abrir um navegador.</li>
+</ul>
+<h2 id="limitacoes">Limitações</h2>
+<ul>
+<li>os dados são fictícios e não permitem conclusões sobre uma empresa real;</li>
+<li>o projeto utiliza arquivos CSV e não possui banco transacional, autenticação ou perfis de acesso;</li>
+<li>os dados cobrem somente os períodos definidos nas bases demonstrativas;</li>
+<li>os indicadores dependem da qualidade e da granularidade dos arquivos recebidos;</li>
+<li>o teste visual ainda precisa ser realizado manualmente em computador e celular;</li>
+<li>a aplicação é uma demonstração analítica e não substitui um sistema oficial de RH;</li>
+<li>requisitos de LGPD, retenção, auditoria e governança precisam ser definidos antes de qualquer uso com dados reais.</li>
+</ul>
+<h2 id="melhorias-futuras">Melhorias futuras</h2>
+<ul>
+<li>adicionar testes visuais em diferentes larguras de tela;</li>
+<li>ampliar a cobertura unitária dos indicadores;</li>
+<li>incluir acessibilidade textual nos gráficos e imagens;</li>
+<li>avaliar filtros vinculados à URL para compartilhar recortes específicos;</li>
+<li>criar um ambiente separado de homologação para futuras integrações;</li>
+<li>documentar um processo de atualização periódica das bases fictícias.</li>
+</ul>
+<h2 id="desenvolvimento-e-uso-de-ia">Desenvolvimento e uso de IA</h2>
+<p>Este projeto combina experiência anterior com análises e dashboards em Excel, cursos online de Python, estudo de boas práticas de dados e uso responsável de inteligência artificial como apoio ao aprendizado, à revisão de código e à documentação.</p>
+<p>A IA foi utilizada como ferramenta de suporte. As decisões, os cálculos, os testes e o resultado publicado foram revisados durante o desenvolvimento.</p>
+<p>Em uma empresa, eu utilizaria somente ferramentas de IA formalmente autorizadas e ambientes homologados. Na ausência de autorização, trabalharia com dados sintéticos ou anonimizados por processo aprovado, sem enviar bases, documentos, credenciais ou regras protegidas a serviços públicos.</p>
+<h2 id="padrao-reutilizavel">Padrão reutilizável</h2>
+<p>O modelo de README adotado neste projeto e recomendado para os próximos projetos está em <a href="https://github.com/aloisiojrblack-star/people-analytics-360/blob/main/README_PADRAO_PROJETOS_PYTHON_STREAMLIT.md"><code>README_PADRAO_PROJETOS_PYTHON_STREAMLIT.md</code></a>.</p>
+<p>O arquivo contém campos substituíveis, seções obrigatórias e um checklist de publicação. Se uma seção não se aplicar, ela deve ser removida ou marcada com uma justificativa clara — nunca preenchida com uma funcionalidade inexistente.</p>
+<h2 id="autor-e-licenca">Autor e licença</h2>
+<p>Projeto desenvolvido por <strong>Aloisio Junior</strong> como parte de um portfólio profissional de desenvolvimento em Python, Streamlit, análise de dados e automação de processos.</p>
+<ul>
+<li>GitHub: <a href="https://github.com/aloisiojrblack-star">@aloisiojrblack-star</a></li>
+<li>Repositório: <a href="https://github.com/aloisiojrblack-star/people-analytics-360">people-analytics-360</a></li>
+<li>Aplicação: <a href="https://people-analytics-360-aloisio.streamlit.app/">People Analytics 360</a></li>
+</ul>
+<p>Distribuído sob a licença MIT. Consulte <a href="https://github.com/aloisiojrblack-star/people-analytics-360/blob/main/LICENSE"><code>LICENSE</code></a>.</p>
+  </main>
+  <footer class="shell"><a href="#inicio">Voltar ao início</a></footer>
+</body>
+</html>

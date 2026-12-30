@@ -10,6 +10,7 @@ from __future__ import annotations
 # ``escape`` protege os cartões HTML contra caracteres interpretados como tags.
 from html import escape
 from pathlib import Path
+from typing import Any
 
 import streamlit as st
 
@@ -162,7 +163,7 @@ def css_aplicacao(paleta: dict[str, str]) -> str:
       }}
 
       /* Página ativa: linha dourada inspirada no painel SPC indicado. */
-      .st-key-pagina button {{
+      .st-key-pagina_desktop button {{
         border-radius: 0 !important;
         border: 0 !important;
         border-bottom: 3px solid transparent !important;
@@ -170,8 +171,8 @@ def css_aplicacao(paleta: dict[str, str]) -> str:
         color: {paleta['texto_suave']} !important;
         font-weight: 650 !important;
       }}
-      .st-key-pagina button[aria-checked="true"],
-      .st-key-pagina button[data-selected="true"] {{
+      .st-key-pagina_desktop button[aria-checked="true"],
+      .st-key-pagina_desktop button[data-selected="true"] {{
         border-bottom-color: {paleta['destaque']} !important;
         color: {paleta['texto']} !important;
       }}
@@ -224,57 +225,95 @@ def css_aplicacao(paleta: dict[str, str]) -> str:
       .rh-kpi-value {{ color: {paleta['texto']}; font-size: 1.55rem; font-weight: 760; }}
       .rh-kpi-note {{ color: {paleta['texto_suave']}; font-size: 0.76rem; }}
       .rh-brand {{ color: {paleta['texto']}; font-size: 1.5rem; font-weight: 800; }}
+      .st-key-pagina {{ display: none !important; }}
+      .rh-chart-title {{
+        margin: 0;
+        color: {paleta['texto']};
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        line-height: 1.35;
+        text-align: center;
+        overflow-wrap: anywhere;
+      }}
+
+      /* Em tablets, um gráfico por linha dá espaço para eixos e legendas. */
+      @media (max-width: 900px) {{
+        .st-key-grade_graficos [data-testid="stHorizontalBlock"] {{
+          flex-direction: column;
+        }}
+        .st-key-grade_graficos [data-testid="stColumn"] {{
+          width: 100% !important;
+          min-width: 0 !important;
+          flex: 1 1 auto !important;
+        }}
+      }}
 
       /* Tablet: reduz densidade e evita que o menu ocupe a tela durante a rolagem. */
       @media (max-width: 768px) {{
         .st-key-fixed_menu {{
           position: static;
           top: auto;
-          padding: 0.75rem;
-          box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+          padding: 0.65rem;
+          margin-bottom: 0;
+          gap: 0.6rem;
         }}
-        .rh-brand {{ text-align: center; }}
-        .st-key-ano {{ align-items: center; }}
+        .rh-brand {{ font-size: 1.25rem; text-align: center; }}
+        .st-key-cabecalho_dashboard [data-testid="stHorizontalBlock"] {{
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          align-items: end;
+          gap: 0.5rem;
+        }}
+        .st-key-cabecalho_dashboard [data-testid="stColumn"] {{
+          width: 100% !important;
+          min-width: 0 !important;
+        }}
+        .st-key-cabecalho_dashboard [data-testid="stColumn"]:first-child {{
+          grid-column: 1 / -1;
+        }}
         .st-key-ano [role="radiogroup"] {{
-          width: min(100%, 22rem);
-          margin-inline: auto;
+          width: 100%;
         }}
         .st-key-ano [role="radiogroup"] button {{
           flex: 1 1 0;
+          min-width: 0 !important;
+          padding-inline: 0.2rem !important;
+          min-height: 44px;
         }}
         .st-key-export_report {{
-          justify-content: center;
           padding-top: 0;
           width: 100% !important;
         }}
         .st-key-export_report button {{
-          width: min(100%, 22rem) !important;
+          width: 100% !important;
           min-width: 0 !important;
+          min-height: 44px;
+          padding-inline: 0.3rem !important;
         }}
-        .st-key-pagina [role="radiogroup"] {{
-          display: grid !important;
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 0.25rem;
-          width: 100%;
+        .st-key-pagina_desktop {{ display: none !important; }}
+        .st-key-pagina {{ display: block !important; }}
+        .st-key-pagina div:has(> input[role="combobox"]),
+        .st-key-barra_filtros .stSelectbox div:has(> input[role="combobox"]) {{
+          min-height: 44px;
         }}
-        .st-key-pagina [role="radiogroup"] button {{
-          justify-content: center;
-          min-width: 0 !important;
-          width: 100%;
+        .st-key-pagina input[role="combobox"],
+        .st-key-barra_filtros input[role="combobox"] {{
+          font-size: 16px;
         }}
-        .st-key-tema {{ align-items: center; }}
-        .st-key-tema [role="radiogroup"] {{
-          justify-content: center;
-          margin-inline: auto;
+        .st-key-tema button {{
+          min-width: 32px !important;
+          min-height: 44px;
+          padding-inline: 0.25rem !important;
         }}
         .rh-kpi {{
           display: flex;
-          min-height: 110px;
+          min-width: 0;
+          min-height: 86px;
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          padding: 0.8rem;
+          padding: 0.5rem;
           text-align: center;
+          overflow-wrap: anywhere;
         }}
         .st-key-dashboard_body {{ padding: 0.75rem; }}
         .rh-page-title {{ font-size: 1.45rem; }}
@@ -285,18 +324,10 @@ def css_aplicacao(paleta: dict[str, str]) -> str:
         }}
       }}
 
-      /* Celular: cartões e ações ocupam uma coluna para facilitar a leitura. */
+      /* Os valores grandes podem quebrar linha sem alargar a página. */
       @media (max-width: 480px) {{
-        .rh-brand {{ font-size: 1.25rem; }}
-        .st-key-pagina [role="radiogroup"] {{
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }}
-        .rh-kpi-grid {{ grid-template-columns: 1fr; }}
-        .rh-kpi-value {{ font-size: 1.35rem; }}
-        .st-key-pagina button {{
-          font-size: 0.82rem !important;
-          padding-inline: 0.55rem !important;
-        }}
+        .st-key-dashboard_body {{ padding: 0.55rem; }}
+        .rh-kpi-value {{ font-size: 1.2rem; line-height: 1.25; }}
       }}
     </style>
     """
@@ -317,15 +348,15 @@ CSS_TEMA_CLARO = """
   .st-key-dashboard_body [data-testid="stCaptionContainer"] {
     color: #52637A;
   }
-  .st-key-barra_filtros .stSelectbox div:has(> input[role="combobox"]) {
+  :is(.st-key-barra_filtros .stSelectbox, .st-key-pagina) div:has(> input[role="combobox"]) {
     background-color: #FFFFFF;
     border-color: #B0BED0;
     color: #172033;
   }
-  .st-key-barra_filtros .stSelectbox :is(input[role="combobox"], button) {
+  :is(.st-key-barra_filtros .stSelectbox, .st-key-pagina) :is(input[role="combobox"], button) {
     color: #172033;
   }
-  .st-key-barra_filtros .stSelectbox div:has(> input[role="combobox"]):focus-within {
+  :is(.st-key-barra_filtros .stSelectbox, .st-key-pagina) div:has(> input[role="combobox"]):focus-within {
     border-color: #98640F;
   }
   /* O Streamlit monta a lista de opções fora do contêiner do filtro. */
@@ -337,18 +368,18 @@ CSS_TEMA_CLARO = """
   [data-testid="stSelectboxVirtualDropdown"] [role="option"]:is([data-hovered], [data-focused], [aria-selected="true"]) [data-item-hl] {
     background-color: #FDF0CD;
   }
-  :is(.st-key-ano, .st-key-tema, .st-key-pagina) button {
+  :is(.st-key-ano, .st-key-tema, .st-key-pagina_desktop) button {
     background: #FFF6DC !important;
     border-color: #D6BE80 !important;
     color: #172033 !important;
   }
-  .st-key-pagina button {
+  .st-key-pagina_desktop button {
     border-radius: 8px !important;
   }
-  :is(.st-key-ano, .st-key-tema, .st-key-pagina) button:hover {
+  :is(.st-key-ano, .st-key-tema, .st-key-pagina_desktop) button:hover {
     background: #FBE8AE !important;
   }
-  :is(.st-key-ano, .st-key-tema, .st-key-pagina) button:is([aria-checked="true"], [data-selected="true"]) {
+  :is(.st-key-ano, .st-key-tema, .st-key-pagina_desktop) button:is([aria-checked="true"], [data-selected="true"]) {
     background: #D4A72C !important;
     border-color: #98640F !important;
     color: #172033 !important;
@@ -375,43 +406,57 @@ opcoes_departamento = ["Todos"] + sorted(
 )
 opcoes_mes = ["Total"] + list(MESES.values())
 
+def selecionar_pagina_desktop() -> None:
+    """Encaminha os cliques nas guias ao seletor vinculado à URL."""
+    st.session_state["pagina"] = st.session_state["pagina_desktop"]
+
+
 # O container com ``key`` recebe a classe usada no CSS ``position: sticky``.
-with st.container(key="fixed_menu"):
-    coluna_marca, coluna_ano, coluna_exportar = st.columns(
-        [1.75, 0.78, 0.47],
-        gap="medium",
-        vertical_alignment="bottom",
-        wrap=True,
-    )
-
-    with coluna_marca:
-        st.html("<div class='rh-brand'>People Analytics 360</div>")
-
-    with coluna_ano:
-        # As opções são strings para sincronizar corretamente com a URL.
-        ano_selecionado = st.segmented_control(
-            "Ano",
-            options=ANOS_NAVEGACAO,
-            required=True,
-            key="ano",
-            bind="query-params",
-            width="content",
-            wrap=False,
+with st.container(key="fixed_menu", gap="small"):
+    with st.container(key="cabecalho_dashboard"):
+        coluna_marca, coluna_ano, coluna_exportar = st.columns(
+            [1.75, 0.78, 0.47],
+            gap="medium",
+            vertical_alignment="bottom",
+            wrap=True,
         )
 
-    with coluna_exportar:
-        # O espaço é criado agora e preenchido depois que os filtros existirem.
-        # O CSS alinha o botão com o ano no desktop e o centraliza no celular.
-        slot_exportar = st.empty()
+        with coluna_marca:
+            st.html("<div class='rh-brand'>People Analytics 360</div>")
 
-    # Em telas estreitas, os sete botões quebram em linhas para evitar rolagem.
-    pagina_selecionada = st.segmented_control(
+        with coluna_ano:
+            # As opções são strings para sincronizar corretamente com a URL.
+            ano_selecionado = st.segmented_control(
+                "Ano",
+                options=ANOS_NAVEGACAO,
+                required=True,
+                key="ano",
+                bind="query-params",
+                width="content",
+                wrap=False,
+            )
+
+        with coluna_exportar:
+            # O botão é preenchido depois que os filtros existirem.
+            slot_exportar = st.empty()
+
+    # Rotatividade é a primeira opção do seletor compacto e o padrão da URL.
+    opcoes_pagina = ["Rotatividade", *(nome for nome in PAGINAS if nome != "Rotatividade")]
+    pagina_selecionada = st.selectbox(
         "Página do dashboard",
-        options=PAGINAS,
-        default="Rotatividade",
-        required=True,
+        options=opcoes_pagina,
         key="pagina",
         bind="query-params",
+        width="stretch",
+    )
+    if st.session_state.get("pagina_desktop") != pagina_selecionada:
+        st.session_state["pagina_desktop"] = pagina_selecionada
+    st.segmented_control(
+        "Página do dashboard",
+        options=PAGINAS,
+        required=True,
+        key="pagina_desktop",
+        on_change=selecionar_pagina_desktop,
         label_visibility="collapsed",
         width="stretch",
         wrap=True,
@@ -523,8 +568,8 @@ def html_kpis(itens: list[dict[str, str]]) -> str:
     return "<div class='rh-kpi-grid'>" + "".join(cartoes) + "</div>"
 
 
-def mostrar_graficos(graficos: list[dict[str, object]]) -> None:
-    """Exibe dois gráficos por linha, mantendo responsividade e acessibilidade."""
+def mostrar_graficos(graficos: list[dict[str, Any]]) -> None:
+    """Exibe os títulos em HTML para que o texto quebre conforme a largura."""
 
     configuracao_plotly = {
         "displaylogo": False,
@@ -532,15 +577,18 @@ def mostrar_graficos(graficos: list[dict[str, object]]) -> None:
         "responsive": True,
         "toImageButtonOptions": {"format": "png", "scale": 2},
     }
-    for inicio in range(0, len(graficos), 2):
-        # No computador são dois gráficos por linha; no celular, as colunas
-        # empilham automaticamente para preservar rótulos e áreas clicáveis.
-        colunas = st.columns(2, wrap=True)
-        for deslocamento, item in enumerate(graficos[inicio : inicio + 2]):
-            with colunas[deslocamento]:
-                with st.container(border=True, height="stretch"):
+    with st.container(key="grade_graficos", gap="small"):
+        for inicio in range(0, len(graficos), 2):
+            linha = graficos[inicio : inicio + 2]
+            colunas = st.columns(len(linha), wrap=True)
+            for deslocamento, (coluna, item) in enumerate(zip(colunas, linha)):
+                with coluna, st.container(border=True, height="stretch", gap=None):
+                    figura = item["figura"]
+                    titulo = escape(figura.layout.title.text or str(item["alt"]))
+                    st.html(f"<h2 class='rh-chart-title'>{titulo}</h2>")
+                    figura.update_layout(title_text=None, margin_t=20, dragmode=False)
                     st.plotly_chart(
-                        item["figura"],
+                        figura,
                         width="stretch",
                         theme=None,
                         config=configuracao_plotly,

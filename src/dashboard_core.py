@@ -689,15 +689,29 @@ def grafico_rotatividade(
     )
     figura.update_layout(
         barmode="group",
-        yaxis2={"overlaying": "y", "side": "right", "showgrid": False},
+        hovermode="x unified",
+        yaxis={"rangemode": "tozero", "tickformat": ".0f"},
+        yaxis2={
+            "overlaying": "y",
+            "side": "right",
+            "showgrid": False,
+            "automargin": True,
+            "nticks": 5,
+            "tickformat": ".0f",
+        },
     )
-    return finalizar_figura(
+    finalizar_figura(
         figura,
         "Admissões, desligamentos e headcount por mês",
         paleta,
         altura=420,
         mostrar_legenda=True,
     )
+    # Em um gráfico com três séries, um toque no mês mostra os valores juntos
+    # sem empilhar dezenas de rótulos sobre as barras e a linha.
+    figura.update_traces(text=None, textposition="none", selector={"type": "bar"})
+    figura.update_traces(text=None, mode="lines+markers", selector={"type": "scatter"})
+    return figura
 
 
 def item_grafico(figura: go.Figure, alt: str) -> dict[str, Any]:

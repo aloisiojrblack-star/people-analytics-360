@@ -140,9 +140,23 @@ def test_interface_streamlit_inicia_sem_excecoes():
 
     assert not app.exception
     assert len(app.segmented_control) >= 3
-    assert len(app.selectbox) == 3
-    assert app.segmented_control(key="pagina").value == "Rotatividade"
+    assert app.segmented_control(key="pagina_desktop").value == "Rotatividade"
+    assert app.selectbox(key="pagina").value == "Rotatividade"
     assert app.segmented_control(key="tema").value == "Verde RH"
+    assert any(
+        "Admissões, desligamentos e headcount por mês" in elemento.value
+        and "rh-chart-title" in elemento.value
+        for elemento in app.html
+    )
+
+    app.selectbox(key="pagina").select("Recrutamento").run()
+    assert not app.exception
+    assert app.segmented_control(key="pagina_desktop").value == "Recrutamento"
+
+    app.segmented_control(key="pagina_desktop").set_value("Overview").run()
+    assert not app.exception
+    assert app.selectbox(key="pagina").value == "Overview"
+    assert app.query_params["pagina"] == "Overview"
 
 
 def test_rotulos_mensais_ficam_legiveis_em_tela_compacta():
